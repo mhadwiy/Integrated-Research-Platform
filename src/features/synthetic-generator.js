@@ -23,11 +23,11 @@ const val=(label,v,fn)=>field(label,Number(v).toFixed(2),x=>fn(Math.max(.01,Math
 const btn=(text,fn,cls="secondary",disabled=false)=>h("button",{type:"button",className:cls,onClick:fn,disabled},text);
 const dimensions=(c,ci)=>c.dimensions.map((d,di)=>h("div",{className:"syn-dimension",key:d.id},
 h("div",{className:"syn-node-head"},h("b",null,"Dimensi "+(di+1)+" · tersinkron "+d.value.toFixed(2)),btn("− Dimensi",()=>remove(ci,di,0,0,"d"),"danger",c.dimensions.length===1)),
-h("div",{className:"form-two"},field("Nama dimensi",d.name,v=>name(ci,di,0,0,"d",v)),val("Nilai dimensi",d.value,v=>setDim(ci,di,v))),
+h("div",{className:"form-two"},field("Nama dimensi",d.name,v=>name(ci,di,0,0,"d",v)),val("Nilai parameter dimensi",d.value,v=>setDim(ci,di,v))),
 d.subdimensions.map((s,si)=>h("div",{className:"syn-subdimension",key:s.id},
 h("div",{className:"syn-node-head"},h("b",null,"Subdimensi "+(si+1)+" · tersinkron "+s.value.toFixed(2)),h("span",null,btn("+ Item",()=>addItem(ci,di,si)),btn("− Subdimensi",()=>remove(ci,di,si,0,"s"),"danger",d.subdimensions.length===1))),
-h("div",{className:"form-two"},field("Nama subdimensi",s.name,v=>name(ci,di,si,0,"s",v)),val("Nilai subdimensi",s.value,v=>setSub(ci,di,si,v))),
-s.items.map((it,ii)=>h("div",{className:"syn-item-row",key:it.id},h("span",null,"Item "+(ii+1)),field("Nama item",it.name,v=>name(ci,di,si,ii,"i",v)),val("Nilai item",it.value,v=>setItem(ci,di,si,ii,v)),btn("−",()=>remove(ci,di,si,ii,"i"),"danger",s.items.length===1)))
+h("div",{className:"form-two"},field("Nama subdimensi",s.name,v=>name(ci,di,si,0,"s",v)),val("Nilai parameter subdimensi",s.value,v=>setSub(ci,di,si,v))),
+s.items.map((it,ii)=>h("div",{className:"syn-item-row",key:it.id},h("span",null,"Item "+(ii+1)),field("Nama item",it.name,v=>name(ci,di,si,ii,"i",v)),val("Nilai loading item",it.value,v=>setItem(ci,di,si,ii,v)),btn("−",()=>remove(ci,di,si,ii,"i"),"danger",s.items.length===1)))
 ))));
 const cards=cs.map((c,ci)=>h("article",{className:"syn-construct",key:c.id},
 h("header",{className:"syn-construct-head"},h("h3",null,"Konstruk "+(ci+1)),btn("− Hapus konstruk",()=>sc(old=>old.length===1?old:old.filter((_,i)=>i!==ci)),"danger",cs.length===1)),
@@ -39,6 +39,7 @@ if(!g.title.trim()||!g.purpose.trim())return notify("Judul penelitian dan tujuan
 if(!Number.isInteger(g.sample)||g.sample<10||g.sample>50000)return notify("Jumlah sampel harus 10 sampai 50.000.");
 if(!Number.isInteger(g.seed)||g.seed<0||g.seed>2147483647)return notify("Seed harus bilangan bulat 0 sampai 2.147.483.647.");
 if(total>250)return notify("Jumlah item maksimum 250.");
+    if(g.sample*total>2000000)return notify("Jumlah sampel × item melebihi 2.000.000 sel. Kurangi jumlah sampel atau item agar browser tetap stabil.");
 if(g.timestamp&&new Date(g.end)<=new Date(g.start))return notify("Tanggal akhir harus setelah tanggal mulai.");
 sb(true);
 try{
@@ -64,5 +65,5 @@ h("div",{className:"form-two"},field("Seed",g.seed,v=>setG("seed",v),"number",{m
 h("label",{className:"checkline"},h("input",{type:"checkbox",checked:g.timestamp,onChange:e=>setG("timestamp",e.target.checked)})," Sertakan timestamp"),
 g.timestamp?h("div",{className:"form-two"},field("Waktu mulai",g.start,v=>setG("start",v),"datetime-local"),field("Waktu selesai",g.end,v=>setG("end",v),"datetime-local")):null),
 h("section",{className:"panel syn-section"},h("h2",null,"B. Isian Konstruk"),h("p",null,"Mulai dari satu konstruk. Tambahkan konstruk lain sesuai model penelitian."),cards,btn("+ Konstruk",()=>sc(old=>[...old,makeC(old.length+1)]),"primary"),h("p",{className:"syn-summary"},cs.length+" konstruk · "+total+" item · maksimum 250 item")),
-h("div",{className:"syn-footer"},h("p",null,"Nilai dimensi dan subdimensi dihitung sebagai rerata nilai item turunannya. Perubahan nilai item memperbarui nilai induk secara otomatis."),h("button",{className:"primary",onClick:generate,disabled:busy},busy?"Membuat dataset…":"Generate dataset sintetis")));
+h("div",{className:"syn-footer"},h("p",null,"Nilai parameter dimensi dan subdimensi dihitung sebagai rerata nilai loading item turunannya. Perubahan nilai item memperbarui nilai induk secara otomatis. Nilai loading dan ambang validitas adalah parameter simulasi, bukan bukti validitas empiris."),h("button",{className:"primary",onClick:generate,disabled:busy},busy?"Membuat dataset…":"Generate dataset sintetis")));
 }
