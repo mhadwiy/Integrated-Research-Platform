@@ -27,8 +27,8 @@ h("div",{className:"form-two"},field("Nama dimensi",d.name,v=>name(ci,di,0,0,"d"
 d.subdimensions.map((s,si)=>h("div",{className:"syn-subdimension",key:s.id},
 h("div",{className:"syn-node-head"},h("b",null,"Subdimensi "+(si+1)+" · tersinkron "+s.value.toFixed(2)),h("span",null,btn("+ Item",()=>addItem(ci,di,si)),btn("− Subdimensi",()=>remove(ci,di,si,0,"s"),"danger",d.subdimensions.length===1))),
 h("div",{className:"form-two"},field("Nama subdimensi",s.name,v=>name(ci,di,si,0,"s",v)),val("Nilai subdimensi",s.value,v=>setSub(ci,di,si,v))),
-s.items.map((it,ii)=>h("div",{className:"syn-item-row",key:it.id},h("span",null,"Item "+(ii+1)),field("Nama item",it.name,v=>name(ci,di,si,ii,"i",v)),val("Nilai item",it.value,v=>setItem(ci,di,si,ii,v)),btn("−",()=>remove(ci,di,si,ii,"i"),"danger",s.items.length===1))
-))))));
+s.items.map((it,ii)=>h("div",{className:"syn-item-row",key:it.id},h("span",null,"Item "+(ii+1)),field("Nama item",it.name,v=>name(ci,di,si,ii,"i",v)),val("Nilai item",it.value,v=>setItem(ci,di,si,ii,v)),btn("−",()=>remove(ci,di,si,ii,"i"),"danger",s.items.length===1)))
+))));
 const cards=cs.map((c,ci)=>h("article",{className:"syn-construct",key:c.id},
 h("header",{className:"syn-construct-head"},h("h3",null,"Konstruk "+(ci+1)),btn("− Hapus konstruk",()=>sc(old=>old.length===1?old:old.filter((_,i)=>i!==ci)),"danger",cs.length===1)),
 h("div",{className:"form-two"},field("Nama konstruk",c.name,v=>name(ci,0,0,0,"c",v)),val("Ambang validitas item (r minimum)",c.validity,v=>upd(ci,x=>({...x,validity:v})))),
