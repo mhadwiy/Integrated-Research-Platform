@@ -338,7 +338,7 @@ const field=(label,v,fn,type="text",props={})=>h("div",{className:"form-field"},
 const val=(label,v,fn)=>field(label,Number(v).toFixed(2),x=>fn(Math.max(.01,Math.min(.99,x))),"number",{min:.01,max:.99,step:.01});
 const btn=(text,fn,cls="secondary",disabled=false)=>h("button",{type:"button",className:cls,onClick:fn,disabled},text);
 const dimensions=(c,ci)=>c.dimensions.map((d,di)=>h("div",{className:"syn-dimension",key:d.id},
-h("div",{className:"syn-node-head"},h("b",null,"Dimensi "+(di+1)+" · tersinkron "+d.value.toFixed(2)),btn("− Dimensi",()=>remove(ci,di,0,0,"d"),"danger",c.dimensions.length===1)),
+h("div",{className:"syn-node-head"},h("b",null,"Dimensi "+(di+1)+" · tersinkron "+d.value.toFixed(2)),btn("+ Subdimensi",()=>addSub(ci,di)),btn("− Dimensi",()=>remove(ci,di,0,0,"d"),"danger",c.dimensions.length===1)),
 h("div",{className:"form-two"},field("Nama dimensi",d.name,v=>name(ci,di,0,0,"d",v)),val("Nilai parameter dimensi",d.value,v=>setDim(ci,di,v))),
 d.subdimensions.map((s,si)=>h("div",{className:"syn-subdimension",key:s.id},
 h("div",{className:"syn-node-head"},h("b",null,"Subdimensi "+(si+1)+" · tersinkron "+s.value.toFixed(2)),h("span",null,btn("+ Item",()=>addItem(ci,di,si)),btn("− Subdimensi",()=>remove(ci,di,si,0,"s"),"danger",d.subdimensions.length===1))),
