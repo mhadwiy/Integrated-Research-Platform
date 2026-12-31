@@ -15,7 +15,7 @@ const setG=(k,v)=>sg(o=>({...o,[k]:v}));
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:.7;
 const sync=c=>{const dimensions=c.dimensions.map(d=>({...d,subdimensions:d.subdimensions.map(s=>({...s,value:avg(s.items.map(i=>i.value))})),value:d.subdimensions.length?avg(d.subdimensions.map(s=>s.value)):avg((d.items||[]).map(i=>i.value))}));return {...c,dimensions,value:avg(dimensions.map(d=>d.value))}};
 const upd=(ci,fn)=>sc(old=>old.map((c,i)=>i===ci?sync(fn(c)):c));
-const name=(ci,di,si,ii,level,v)=>upd(ci,c=>({...c,name:level==="c"?v:c.name,dimensions:c.dimensions.map((d,i)=>i!==di?d:level==="d"?{...d,name:v}:{...d,subdimensions:d.subdimensions.map((s,j)=>j!==si?s:level==="s"?{...s,name:v}:{...s,items:s.items.map((x,k)=>k===ii?{...x,name:v}:x)})})}));
+const name=(ci,di,si,ii,level,v)=>upd(ci,c=>({...c,name:level==="c"?v:c.name,dimensions:c.dimensions.map((d,i)=>i!==di?d:level==="d"?{...d,name:v}:!d.subdimensions.length?{...d,items:d.items.map((x,k)=>k===ii?{...x,name:v}:x)}:{...d,subdimensions:d.subdimensions.map((s,j)=>j!==si?s:level==="s"?{...s,name:v}:{...s,items:s.items.map((x,k)=>k===ii?{...x,name:v}:x)})})}));
 const setItem=(ci,di,si,ii,v)=>upd(ci,c=>({...c,dimensions:c.dimensions.map((d,i)=>i!==di?d:{...d,subdimensions:d.subdimensions.map((s,j)=>j!==si?s:{...s,items:s.items.map((x,k)=>k===ii?{...x,value:v}:x)})})}));
 const setSub=(ci,di,si,v)=>upd(ci,c=>({...c,dimensions:c.dimensions.map((d,i)=>i!==di?d:{...d,subdimensions:d.subdimensions.map((s,j)=>j!==si?s:{...s,items:s.items.map(x=>({...x,value:v}))})})}));
 const setDim=(ci,di,v)=>upd(ci,c=>({...c,dimensions:c.dimensions.map((d,i)=>i!==di?d:{...d,items:d.subdimensions.length?d.items:(d.items||[]).map(x=>({...x,value:v})),subdimensions:d.subdimensions.map(s=>({...s,items:s.items.map(x=>({...x,value:v}))}))})}));
@@ -23,7 +23,7 @@ const addDirectItem=(ci,di)=>upd(ci,c=>({...c,dimensions:c.dimensions.map((d,i)=
 const setDirectItem=(ci,di,ii,v)=>upd(ci,c=>({...c,dimensions:c.dimensions.map((d,i)=>i===di?{...d,items:d.items.map((x,k)=>k===ii?{...x,value:v}:x)}:d)}));
 const removeDirectItem=(ci,di,ii)=>upd(ci,c=>({...c,dimensions:c.dimensions.map((d,i)=>i===di?{...d,items:d.items.length===1?d.items:d.items.filter((_,k)=>k!==ii)}:d)}));
 const addDim=ci=>upd(ci,c=>({...c,dimensions:[...c.dimensions,dim(c.dimensions.length+1)]}));
-const addSub=(ci,di)=>upd(ci,c=>({...c,dimensions:c.dimensions.map((d,i)=>i===di?{...d,subdimensions:[...d.subdimensions,sub(d.subdimensions.length+1)],items:d.subdimensions.length?d.items:(d.items||[])}:d)}));
+const addSub=(ci,di)=>upd(ci,c=>({...c,dimensions:c.dimensions.map((d,i)=>i===di?{...d,subdimensions:[...d.subdimensions,d.subdimensions.length?sub(d.subdimensions.length+1):{...sub(1),items:d.items||[]}],items:[]}:d)}));
 const addItem=(ci,di,si)=>upd(ci,c=>({...c,dimensions:c.dimensions.map((d,i)=>i===di?{...d,subdimensions:d.subdimensions.map((s,j)=>j===si?{...s,items:[...s.items,item(s.items.length+1)]}:s)}:d)}));
 const remove=(ci,di,si,ii,level)=>upd(ci,c=>({...c,dimensions:level==="d"?(c.dimensions.length===1?c.dimensions:c.dimensions.filter((_,i)=>i!==di)):c.dimensions.map((d,i)=>i!==di?d:level==="s"?(d.subdimensions.length===1?{...d,subdimensions:[],items:d.subdimensions[si].items}:{...d,subdimensions:d.subdimensions.filter((_,j)=>j!==si)}):{...d,subdimensions:d.subdimensions.map((s,j)=>j!==si?s:{...s,items:s.items.length===1?s.items:s.items.filter((_,k)=>k!==ii)})})}));
 const field=(label,v,fn,type="text",props={})=>h("div",{className:"form-field"},h("label",null,label),h("input",{type,value:v,onChange:e=>fn(type==="number"?Number(e.target.value):e.target.value),...props}));
@@ -39,7 +39,7 @@ h("div",{className:"form-two"},field("Nama subdimensi",s.name,v=>name(ci,di,si,0
 s.items.map((it,ii)=>h("div",{className:"syn-item-row",key:it.id},h("span",null,"Item "+(ii+1)),field("Nama item",it.name,v=>name(ci,di,si,ii,"i",v)),val("Nilai loading item",it.value,v=>setItem(ci,di,si,ii,v)),btn("−",()=>remove(ci,di,si,ii,"i"),"danger",s.items.length===1)))):directItems(d,ci,di)
 ))));
 const cards=cs.map((c,ci)=>h("article",{className:"syn-construct",key:c.id},
-h("header",{className:"syn-construct-head"},h("h3",null,"Konstruk "+(ci+1)),btn("− Hapus konstruk",()=>sc(old=>old.length===1?old:old.filter((_,i)=>i!==ci)),"danger",cs.length===1)),
+h("header",{className:"syn-construct-head"},h("h3",null,"Konstruk "+(ci+1)+" · tersinkron "+c.value.toFixed(2)),btn("− Hapus konstruk",()=>sc(old=>old.length===1?old:old.filter((_,i)=>i!==ci)),"danger",cs.length===1)),
 h("div",{className:"form-two"},field("Nama konstruk",c.name,v=>name(ci,0,0,0,"c",v)),val("Ambang validitas item (r minimum)",c.validity,v=>upd(ci,x=>({...x,validity:v})))),
 dimensions(c,ci),btn("+ Dimensi",()=>addDim(ci))));
 const total=cs.reduce((a,c)=>a+c.dimensions.reduce((b,d)=>b+(d.subdimensions.length?d.subdimensions.reduce((z,s)=>z+s.items.length,0):(d.items||[]).length),0),0);
