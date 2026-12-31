@@ -320,7 +320,7 @@ const [g,sg]=ur.useState({title:"Simulasi Model Penelitian",purpose:"Pembelajara
 const item=n=>({id:crypto.randomUUID(),name:"Item "+n,value:.7});
 const sub=n=>({id:crypto.randomUUID(),name:"Subdimensi "+n,value:.7,items:[item(1),item(2),item(3)]});
 const dim=n=>({id:crypto.randomUUID(),name:"Dimensi "+n,value:.7,subdimensions:[sub(1)]});
-const makeC=n=>({id:crypto.randomUUID(),name:"Konstruk "+n,validity:.3,dimensions:[dim(1)]});
+const makeC=n=>({id:crypto.randomUUID(),name:"Konstruk "+n,value:.7,validity:.3,dimensions:[dim(1)]});
 const [cs,sc]=ur.useState([makeC(1)]),[busy,sb]=ur.useState(false);
 const historyKey="irp.synthetic.history.v2";
 const [history,setHistory]=ur.useState(()=>{try{return JSON.parse(localStorage.getItem(historyKey)||"[]")}catch{return []}});
