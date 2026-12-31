@@ -37,3 +37,9 @@
 .syn-model-edge{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#eaf0ff;border:1px solid #cbd7f2;border-radius:9px;color:#3e5c9c;font-size:11px}
 .syn-model-edge b{font-weight:700}.syn-model-edge span{font-variant-numeric:tabular-nums}
 .syn-direct-items{padding:10px 12px;margin:10px 0;background:#fff;border:1px dashed #b9c7d8;border-radius:9px}
+
+/* Synthetic dataset review and history */
+.syn-preview{max-height:420px;overflow:auto;padding:16px;background:#f5f8fc;border:1px solid #dce5f0;border-radius:10px;color:#263c59;font:11px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.syn-section .run-row{align-items:center;gap:12px;flex-wrap:wrap}
+.syn-section .run-row>div{min-width:220px;flex:1}
+.syn-section .run-row small{display:block;margin-top:5px;line-height:1.5}
