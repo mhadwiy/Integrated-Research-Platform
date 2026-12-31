@@ -29,3 +29,11 @@
 .syn-construct-head .danger,.syn-node-head .danger,.syn-node-head .secondary{white-space:nowrap}
 .syn-item-row .danger{height:38px}
 @media(max-width:760px){.syn-item-row{grid-template-columns:1fr 1fr}.syn-item-row>span{grid-column:1/-1}.syn-item-row .danger{grid-column:2}.syn-footer{align-items:stretch}.syn-footer button{width:100%}}
+
+/* Structural model and optional subdimension controls */
+.syn-model-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0;padding:16px;background:#f5f8fd;border:1px solid #e0e7f1;border-radius:12px}
+.syn-model-node{min-width:135px;min-height:62px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:12px 15px;background:#fff;border:1px solid #9eb2d1;border-radius:10px;box-shadow:0 2px 8px #233b5b0b}
+.syn-model-node b{font-size:12px;color:#2d4667}.syn-model-node small{font-size:10px;color:#8391a4}
+.syn-model-edge{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#eaf0ff;border:1px solid #cbd7f2;border-radius:9px;color:#3e5c9c;font-size:11px}
+.syn-model-edge b{font-weight:700}.syn-model-edge span{font-variant-numeric:tabular-nums}
+.syn-direct-items{padding:10px 12px;margin:10px 0;background:#fff;border:1px dashed #b9c7d8;border-radius:9px}
